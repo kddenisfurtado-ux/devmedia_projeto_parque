@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Minha Web Rádio</title>
+</head>
+<body>
+  <h1>🎵 Minha Web Rádio</h1>
+
+  <audio id="player" autoplay></audio>
+
+  <script>
+    const musicas = [
+      "musica1.mp3",
+      "musica2.mp3",
+      "musica3.mp3"
+    ];
+
+    let indice = 0;
+    const player = document.getElementById("player");
+
+    function tocarProxima() {
+      if (indice < musicas.length) {
+        player.src = musicas[indice];
+        player.play();
+        indice++;
+      } else {
+        // Reinicia a playlist (opcional)
+        indice = 0;
+        tocarProxima();
+      }
+    }
+
+    player.addEventListener("ended", tocarProxima);
+
+    // Inicia a primeira música
+    tocarProxima();
+  </script>
+</body>
+</html>
